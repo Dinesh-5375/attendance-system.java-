@@ -1,0 +1,80 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class AttendanceSystem {
+    static class Student {
+        String name;
+        int present = 0;
+        int total = 0;
+
+        Student(String name) {
+            this.name = name;
+        }
+
+        double percentage() {
+            return total == 0 ? 0 : present * 100.0 / total;
+        }
+    }
+
+    static ArrayList<Student> students = new ArrayList<>();
+    static Scanner in = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n1. Add student  2. Mark attendance  3. View report  4. Exit");
+            System.out.print("Choice: ");
+            String choice = in.nextLine().trim();
+
+            if (choice.equals("1")) {
+                addStudent();
+            } else if (choice.equals("2")) {
+                markAttendance();
+            } else if (choice.equals("3")) {
+                showReport();
+            } else if (choice.equals("4")) {
+                break;
+            } else {
+                System.out.println("Enter a number from 1 to 4.");
+            }
+        }
+    }
+
+    static void addStudent() {
+        System.out.print("Student name: ");
+        String name = in.nextLine().trim();
+        if (name.isEmpty()) {
+            System.out.println("Name cannot be empty.");
+            return;
+        }
+        students.add(new Student(name));
+        System.out.println("Added " + name);
+    }
+
+    static void markAttendance() {
+        if (students.isEmpty()) {
+            System.out.println("Add a student first.");
+            return;
+        }
+        for (Student s : students) {
+            String answer = "";
+            while (!answer.equalsIgnoreCase("p") && !answer.equalsIgnoreCase("a")) {
+                System.out.print(s.name + " (p = present, a = absent): ");
+                answer = in.nextLine().trim();
+            }
+            s.total++;
+            if (answer.equalsIgnoreCase("p")) {
+                s.present++;
+            }
+        }
+    }
+
+    static void showReport() {
+        if (students.isEmpty()) {
+            System.out.println("No students yet.");
+            return;
+        }
+        for (Student s : students) {
+            System.out.printf("%s: %d/%d days (%.1f%%)%n", s.name, s.present, s.total, s.percentage());
+        }
+    }
+}
